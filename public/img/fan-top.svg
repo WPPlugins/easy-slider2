@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10" preserveAspectRatio="none">
+    <rect fill-opacity="0.25" x="-0" y="0" width="100" height="10"/>
+    <path fill-opacity="0.35" d="M-0,0L-0,7.5L50,10L100,7.5L100,0L-0,0Z"/>
+    <path fill-opacity="0.5" d="M-0,0L-0,5L50,10L100,5L100,0L-0,0Z"/>
+    <path fill-opacity="0.5" d="M-0,0L-0,2.5L50,10L100,2.5L100,0L-0,0Z"/>
+    <path fill-opacity="1" d="M-0,0L50,10L100,0L-0,0Z"/>
+</svg>
