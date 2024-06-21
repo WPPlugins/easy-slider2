@@ -77,7 +77,7 @@ export default function QueryPlaceholder( {
 				label={ label }
 				instructions={ __(
 					'Choose a pattern for the query loop or start blank.',
-					'easy-slider'
+					'easy-slider2'
 				) }
 			>
 				{ !! hasPatterns && (
@@ -85,7 +85,7 @@ export default function QueryPlaceholder( {
 						variant="primary"
 						onClick={ openPatternSelectionModal }
 					>
-						{ __( 'Choose', 'easy-slider' ) }
+						{ __( 'Choose', 'easy-slider2' ) }
 					</Button>
 				) }
 
@@ -95,7 +95,7 @@ export default function QueryPlaceholder( {
 						setIsStartingBlank( true );
 					} }
 				>
-					{ __( 'Start blank', 'easy-slider' ) }
+					{ __( 'Start blank', 'easy-slider2' ) }
 				</Button>
 			</Placeholder>
 		</div>

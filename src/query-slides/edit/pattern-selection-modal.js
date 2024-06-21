@@ -60,7 +60,7 @@ export default function PatternSelectionModal( {
 	return (
 		<Modal
 			overlayClassName="block-library-query-pattern__selection-modal"
-			title={ __( 'Choose a pattern', 'easy-slider' ) }
+			title={ __( 'Choose a pattern', 'easy-slider2' ) }
 			onRequestClose={ () => setIsPatternSelectionModalOpen( false ) }
 			isFullScreen
 		>
@@ -70,8 +70,8 @@ export default function PatternSelectionModal( {
 						__nextHasNoMarginBottom
 						onChange={ setSearchValue }
 						value={ searchValue }
-						label={ __( 'Search for patterns', 'easy-slider' ) }
-						placeholder={ __( 'Search', 'easy-slider' ) }
+						label={ __( 'Search for patterns', 'easy-slider2' ) }
+						placeholder={ __( 'Search', 'easy-slider2' ) }
 					/>
 				</div>
 				<BlockContextProvider value={ blockPreviewContext }>

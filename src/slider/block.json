@@ -2,12 +2,12 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "la/slider",
-	"version": "0.9.1",
+	"version": "0.9.2",
 	"title": "Easy Slider",
 	"category": "media",
 	"icon": "format-gallery",
 	"description": "Add a Slider/Carousel",
-	"textdomain": "easy-slider",
+	"textdomain": "easy-slider2",
 	"allowedBlocks": [ "la/slide", "la/query-slides" ],
 	"attributes": {
 		"visibleId": {

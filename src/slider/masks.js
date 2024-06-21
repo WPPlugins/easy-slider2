@@ -140,11 +140,11 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
             <InspectorControls group="styles">
 
                 <ToolsPanel
-                    label={ __('Masks', 'easy-slider') }
+                    label={ __('Masks', 'easy-slider2') }
                     resetAll={ resetAll }
                 >
                     <ToolsPanelItem
-                        label={ __( 'Top', 'easy-slider' ) }
+                        label={ __( 'Top', 'easy-slider2' ) }
                         hasValue={ () => !!topMask }
                         onDeselect={() => setAttributes({topMask: undefined}) }
                         onSelect={ () => getDefault('top') }
@@ -152,7 +152,7 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
                         <SelectControl
                             __nextHasNoMarginBottom
                             __next40pxDefaultSize
-                            label={__('Top', 'easy-slider')}
+                            label={__('Top', 'easy-slider2')}
                             options={MASKS_DROPDOWNMENU_PROPS}
                             value={topMask?.type}
                             onChange={(type) => setAttributes({ topMask: { ...topMask, type } })}
@@ -169,7 +169,7 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 									}
 									min={ 0 }
 									size={ '__unstable-large' }
-									label={__('Height', 'easy-slider')}
+									label={__('Height', 'easy-slider2')}
 								/>
 							</FlexItem>
 							<FlexItem isBlock>
@@ -183,7 +183,7 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 										onChange={(value) => { setAttributes({ topMask : {...topMask, height: [value, parseValue(topMask.height).unit].join("") } })  } }
 										__nextHasNoMarginBottom
 										__next40pxDefaultSize
-										label={ __( 'Height', 'easy-slider' ) }
+										label={ __( 'Height', 'easy-slider2' ) }
 										hideLabelFromVision
 									/>
 								</Spacer>
@@ -201,7 +201,7 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 									}
 									min={ 0 }
 									size={ '__unstable-large' }
-									label={__('Width', 'easy-slider')}
+									label={__('Width', 'easy-slider2')}
 								/>
 							</FlexItem>
 							<FlexItem isBlock>
@@ -215,7 +215,7 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 										onChange={(value) => { setAttributes({ topMask : {...topMask, width: [value, parseValue(topMask?.width)?.unit].join("") } })  } }
 										__nextHasNoMarginBottom
 										__next40pxDefaultSize
-										label={ __( 'Width', 'easy-slider' ) }
+										label={ __( 'Width', 'easy-slider2' ) }
 										hideLabelFromVision
 									/>
 								</Spacer>
@@ -233,7 +233,7 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 									}
 									min={ 0 }
 									size={ '__unstable-large' }
-									label={__('Position', 'easy-slider')}
+									label={__('Position', 'easy-slider2')}
 								/>
 							</FlexItem>
 							<FlexItem isBlock>
@@ -247,7 +247,7 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 										onChange={(value) => { setAttributes({ topMask : {...topMask, position: [value, parseValue(topMask?.position)?.unit].join("") } })  } }
 										__nextHasNoMarginBottom
 										__next40pxDefaultSize
-										label={ __( 'Position', 'easy-slider' ) }
+										label={ __( 'Position', 'easy-slider2' ) }
 										hideLabelFromVision
 									/>
 								</Spacer>
@@ -256,14 +256,14 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 						<Flex>
 							<FlexItem>
 								<Text color={"#757575"}>
-									{ __('Position can only have an effect if the width of the mask is not set to 100%!', 'easy-slider') }
+									{ __('Position can only have an effect if the width of the mask is not set to 100%!', 'easy-slider2') }
 								</Text>
 							</FlexItem>
 						</Flex>
                     </ToolsPanelItem>
 
                     <ToolsPanelItem
-                        label={ __( 'Bottom', 'easy-slider' ) }
+                        label={ __( 'Bottom', 'easy-slider2' ) }
                         hasValue={ () => !!bottomMask }
                         onDeselect={ () => setAttributes({bottomMask: undefined}) }
                         onSelect={ () => getDefault('bottom') }
@@ -271,7 +271,7 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
                         <SelectControl
                             __nextHasNoMarginBottom
                             __next40pxDefaultSize
-                            label={__('Bottom', 'easy-slider')}
+                            label={__('Bottom', 'easy-slider2')}
                             options={MASKS_DROPDOWNMENU_PROPS}
                             value={bottomMask?.type}
                             onChange={(type) => setAttributes({ bottomMask: { ...bottomMask, type } })}
@@ -288,7 +288,7 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 									}
 									min={ 0 }
 									size={ '__unstable-large' }
-									label={__('Height', 'easy-slider')}
+									label={__('Height', 'easy-slider2')}
 								/>
 							</FlexItem>
 							<FlexItem isBlock>
@@ -302,7 +302,7 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 										onChange={(value) => { setAttributes({ bottomMask : {...bottomMask, height: [value, parseValue(bottomMask.height).unit].join("") } })  } }
 										__nextHasNoMarginBottom
 										__next40pxDefaultSize
-										label={ __( 'Height', 'easy-slider' ) }
+										label={ __( 'Height', 'easy-slider2' ) }
 										hideLabelFromVision
 									/>
 								</Spacer>
@@ -320,7 +320,7 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 									}
 									min={ 0 }
 									size={ '__unstable-large' }
-									label={__('Width', 'easy-slider')}
+									label={__('Width', 'easy-slider2')}
 								/>
 							</FlexItem>
 							<FlexItem isBlock>
@@ -334,7 +334,7 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 										onChange={(value) => { setAttributes({ bottomMask : {...bottomMask, width: [value, parseValue(bottomMask?.width)?.unit].join("") } })  } }
 										__nextHasNoMarginBottom
 										__next40pxDefaultSize
-										label={ __( 'Width', 'easy-slider' ) }
+										label={ __( 'Width', 'easy-slider2' ) }
 										hideLabelFromVision
 									/>
 								</Spacer>
@@ -352,7 +352,7 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 									}
 									min={ 0 }
 									size={ '__unstable-large' }
-									label={__('Position', 'easy-slider')}
+									label={__('Position', 'easy-slider2')}
 								/>
 							</FlexItem>
 							<FlexItem isBlock>
@@ -366,7 +366,7 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 										onChange={(value) => { setAttributes({ bottomMask : {...bottomMask, position: [value, parseValue(bottomMask?.position)?.unit].join("") } })  } }
 										__nextHasNoMarginBottom
 										__next40pxDefaultSize
-										label={ __( 'Position', 'easy-slider' ) }
+										label={ __( 'Position', 'easy-slider2' ) }
 										hideLabelFromVision
 									/>
 								</Spacer>
@@ -375,7 +375,7 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 						<Flex>
 							<FlexItem>
 								<Text color={"#757575"}>
-									{ __('Position can only have an effect if the width of the mask is not set to 100%!', 'easy-slider') }
+									{ __('Position can only have an effect if the width of the mask is not set to 100%!', 'easy-slider2') }
 								</Text>
 							</FlexItem>
 						</Flex>

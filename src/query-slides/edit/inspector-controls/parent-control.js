@@ -132,7 +132,7 @@ function ParentControl( { parents, postType, onChange } ) {
 	};
 	return (
 		<FormTokenField
-			label={ __( 'Parents', 'easy-slider' ) }
+			label={ __( 'Parents', 'easy-slider2' ) }
 			value={ value }
 			onInputChange={ debouncedSearch }
 			suggestions={ suggestions }

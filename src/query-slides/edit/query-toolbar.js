@@ -36,7 +36,7 @@ export default function QueryToolbar( {
 								icon={ settings }
 								label={ __(
 									'Display settings',
-									'easy-slider'
+									'easy-slider2'
 								) }
 								onClick={ onToggle }
 							/>
@@ -48,7 +48,7 @@ export default function QueryToolbar( {
 										__unstableInputWidth="60px"
 										label={ __(
 											'Number of Slides',
-											'easy-slider'
+											'easy-slider2'
 										) }
 										labelPosition="edge"
 										min={ 1 }
@@ -73,7 +73,7 @@ export default function QueryToolbar( {
 								<BaseControl>
 									<NumberControl
 										__unstableInputWidth="60px"
-										label={ __( 'Offset', 'easy-slider' ) }
+										label={ __( 'Offset', 'easy-slider2' ) }
 										labelPosition="edge"
 										min={ 0 }
 										max={ 100 }
@@ -100,7 +100,7 @@ export default function QueryToolbar( {
 			{ hasPatterns && (
 				<ToolbarGroup className="wp-block-template-part__block-control-group">
 					<ToolbarButton onClick={ openPatternSelectionModal }>
-						{ __( 'Replace', 'easy-slider' ) }
+						{ __( 'Replace', 'easy-slider2' ) }
 					</ToolbarButton>
 				</ToolbarGroup>
 			) }

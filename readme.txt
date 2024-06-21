@@ -3,7 +3,7 @@ Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              slider, carousel, image, query, custom
 Tested up to:      6.5
-Stable tag:        0.9.1
+Stable tag:        0.9.2
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -11,21 +11,33 @@ Just another slider for Gutenberg. Customize your slides with core blocks or aut
 
 == Description ==
 
-Introducing the first version of Easy Slider.
-This initial release is built with some of the latest Gutenberg features ensuring seamless integration with WordPress 6.5 and above.
-Although I have thoroughly tested the plugin, I strongly encourage you to exercise caution and provide feedback on any bugs you encounter.
+Easy Slider allows you to create stunning sliders with ease, fully integrated into the Gutenberg editor. With its user-friendly interface and robust features, you can create a variety of sliders to enhance the visual appeal of your website.
 
-Features:
-- Fully integrated into Gutenberg
-- Transition types: slide and fade
-- Transition speed
-- Autoplay with slider speed / optional pause/play button and spinner
-- Mobile swipe
-- Create single slides with standard Gutenberg blocks
-– Create multiple slides with a query (query posts, pages or custom post types)
-– Create full size slider or small slider inside of your pages content
-- Masks for top and bottom of slider
-– Completely free
+## Transition Types and Speed
+Easy Slider offers two transition types: slide and fade. The transition speed can be customized to suit your preferences, allowing you to control the pace of your slider.
+
+## Autoplay with Optional Pause/Play Button and Spinner
+Easy Slider allows you to set your slider to autoplay, with the option to include a pause/play button and spinner. This feature enables you to create an interactive and engaging experience for your visitors.
+
+## Mobile Swipe
+Easy Slider is fully responsive and mobile-friendly, allowing your visitors to swipe through your slider on their mobile devices. This feature ensures that your slider looks great on all devices, providing an optimal user experience.
+
+## Create Single Slides with Standard Gutenberg Blocks
+Easy Slider allows you to create single slides using standard Gutenberg blocks. This feature enables you to create a variety of slides, including image and text-based slides, using the familiar Gutenberg block editor.
+
+## Create Multiple Slides with a Query (Query Posts, Pages, or Custom Post Types)
+Easy Slider also allows you to create multiple slides using a query. You can query posts, pages, or custom post types to create a dynamic and engaging slider that showcases your content. This feature is ideal for creating sliders that display a selection of blog posts, products, or other content types.
+
+**Features**
+* Fully integrated into Gutenberg
+* Transition types: slide and fade
+* Transition speed
+* Autoplay with slider speed / optional pause/play button and spinner
+* Mobile swipe
+* Create single slides with standard Gutenberg blocks
+* Create multiple slides with a query (query posts, pages or custom post types)
+* Masks for top and bottom of slider
+* Completely free
 
 == Installation ==
 
@@ -47,6 +59,9 @@ Yes, let's see what you want to know. :)
 3. Add masks to top and/or bottom.
 
 == Changelog ==
+
+= 0.9.2 =
+* Fix: textdomain (for translation)
 
 = 0.9.1 =
 * Release

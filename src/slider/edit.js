@@ -200,7 +200,6 @@ export default function Edit( {
 		],
 		style: transition ? transitionStyleRef.current : {},
 	});
-	
 
 	return (
 		<>
@@ -230,7 +229,7 @@ export default function Edit( {
 						className="add-slide-btn"
 						onClick={ () => addSlide( SLIDE_TEMPLATE ) }
 					>
-						{ __( 'Add Slide', 'easy-slider' ) }
+						{ __( 'Add Slide', 'easy-slider2' ) }
 					</ToolbarButton>
 				</ToolbarGroup>
 				<ToolbarGroup>
@@ -239,14 +238,14 @@ export default function Edit( {
 						className="add-query-slides-btn"
 						onClick={ () => addSlide( QUERY_SLIDES_TEMPLATE ) }
 					>
-						{ __( 'Add Query Slides', 'easy-slider' ) }
+						{ __( 'Add Query Slides', 'easy-slider2' ) }
 					</ToolbarButton>
 				</ToolbarGroup>
 			</BlockControls>
 
 			<InspectorControls>
 				<Panel>
-					<PanelBody title={__('Settings', 'easy-slider')}>
+					<PanelBody title={__('Settings', 'easy-slider2')}>
 						<Flex>
 							<FlexItem isBlock>
 								<UnitControl
@@ -258,7 +257,7 @@ export default function Edit( {
 									}
 									min={ 0 }
 									size={ '__unstable-large' }
-									label={__('Height', 'easy-slider')}
+									label={__('Height', 'easy-slider2')}
 								/>
 							</FlexItem>
 							<FlexItem isBlock>
@@ -272,7 +271,7 @@ export default function Edit( {
 										onChange={(value) => { setAttributes({height : [value, parseValue(attributes.height).unit].join("") })  } }
 										__nextHasNoMarginBottom
 										__next40pxDefaultSize
-										label={ __( 'Height', 'easy-slider' ) }
+										label={ __( 'Height', 'easy-slider2' ) }
 										hideLabelFromVision
 									/>
 								</Spacer>
@@ -283,7 +282,7 @@ export default function Edit( {
 							<FlexItem isBlock>
 								<Spacer marginTop={ 4 }>
 									<SelectControl
-										label={ __('Transition type', 'easy-slider') }
+										label={ __('Transition type', 'easy-slider2') }
 										options={ TRANSITION_TYPES }
 										value={ attributes.transitionType }
 										onChange={(transitionType) => setAttributes({ transitionType })}
@@ -306,7 +305,7 @@ export default function Edit( {
 										}
 										min={ 0 }
 										size={ '__unstable-large' }
-										label={__('Transition speed', 'easy-slider')}
+										label={__('Transition speed', 'easy-slider2')}
 									/>
 								</FlexItem>
 								<FlexItem isBlock>
@@ -320,7 +319,7 @@ export default function Edit( {
 											onChange={(value) => { setAttributes({transitionSpeed : [value, parseValue(attributes.transitionSpeed).unit].join("") })  } }
 											__nextHasNoMarginBottom
 											__next40pxDefaultSize
-											label={ __( 'Transition speed', 'easy-slider' ) }
+											label={ __( 'Transition speed', 'easy-slider2' ) }
 											hideLabelFromVision
 										/>
 									</Spacer>
@@ -332,7 +331,7 @@ export default function Edit( {
 							<FlexItem isBlock>
 								<Spacer marginTop={ 5 }>
 									<ToggleControl
-										label={ __( 'Show next/previous buttons', 'easy-slider' ) }
+										label={ __( 'Show next/previous buttons', 'easy-slider2' ) }
 										checked={ attributes.isShowNextPrevBtns }
 										onChange={ ( isShowNextPrevBtns ) =>
 											setAttributes( { isShowNextPrevBtns } )
@@ -345,7 +344,7 @@ export default function Edit( {
 							<FlexItem isBlock>
 								<Spacer marginTop={3}>
 									<ToggleControl
-										label={ __( 'Show dots', 'easy-slider' ) }
+										label={ __( 'Show dots', 'easy-slider2' ) }
 										checked={ attributes.isShowDots }
 										onChange={ ( isShowDots ) =>
 											setAttributes( { isShowDots } )
@@ -356,13 +355,13 @@ export default function Edit( {
 						</Flex>
 					</PanelBody>
 
-					<PanelBody title={ __( 'Autoplay', 'easy-slider' ) }>
+					<PanelBody title={ __( 'Autoplay', 'easy-slider2' ) }>
 
 						<Flex>
 							<FlexItem isBlock>
 								<Spacer marginBottom={5}>
 									<ToggleControl
-										label={ __( 'Autoplay', 'easy-slider' ) }
+										label={ __( 'Autoplay', 'easy-slider2' ) }
 										checked={ attributes.isAutoplay }
 										onChange={ ( isAutoplay ) =>
 											setAttributes( { isAutoplay } )
@@ -387,7 +386,7 @@ export default function Edit( {
 											}
 											min={ 0 }
 											size={ '__unstable-large' }
-											label={__('Slider speed', 'easy-slider')}
+											label={__('Slider speed', 'easy-slider2')}
 										/>
 									</FlexItem>
 									<FlexItem isBlock>
@@ -401,7 +400,7 @@ export default function Edit( {
 												onChange={(value) => { setAttributes({sliderSpeed : [value, parseValue(attributes.sliderSpeed).unit].join("") })  } }
 												__nextHasNoMarginBottom
 												__next40pxDefaultSize
-												label={ __( 'Slider speed', 'easy-slider' ) }
+												label={ __( 'Slider speed', 'easy-slider2' ) }
 												hideLabelFromVision
 											/>
 										</Spacer>
@@ -411,7 +410,7 @@ export default function Edit( {
 									<FlexItem isBlock>
 										<Spacer marginTop={3}>
 											<ToggleControl
-												label={ __( 'Show pause/play button', 'easy-slider'	) }
+												label={ __( 'Show pause/play button', 'easy-slider2' ) }
 												checked={ attributes.isShowPauseBtn }
 												onChange={ ( isShowPauseBtn ) =>
 													setAttributes( { isShowPauseBtn } )
@@ -426,7 +425,7 @@ export default function Edit( {
 									<FlexItem isBlock>
 										<Spacer marginTop={3}>
 											<ToggleControl
-												label={ __( 'Show spinner',	'easy-slider' ) }
+												label={ __( 'Show spinner',	'easy-slider2' ) }
 												checked={ attributes.isShowSpinner }
 												onChange={ ( isShowSpinner ) =>
 													setAttributes( { isShowSpinner } )
@@ -447,9 +446,9 @@ export default function Edit( {
 				<SelectControl
 					__nextHasNoMarginBottom
 					__next40pxDefaultSize
-					label={ __( 'HTML element', 'easy-slider' ) }
+					label={ __( 'HTML element', 'easy-slider2' ) }
 					options={ [
-						{ label: __( 'Default (<div>)', 'easy-slider' ), value: 'div' },
+						{ label: __( 'Default (<div>)', 'easy-slider2' ), value: 'div' },
 						{ label: '<main>', value: 'main' },
 						{ label: '<section>', value: 'section' },
 						{ label: '<aside>', value: 'aside' },

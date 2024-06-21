@@ -231,7 +231,7 @@ export default function SlideTemplateEdit( {
 		return (
 			<p { ...innerBlocksProps }>
 				{ ' ' }
-				{ __( 'No results found.', 'easy-slider' ) }
+				{ __( 'No results found.', 'easy-slider2' ) }
 			</p>
 		);
 	} else if ( attributes.countSlides !== posts.length ) {

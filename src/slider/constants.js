@@ -3,15 +3,15 @@ import { __ } from '@wordpress/i18n';
 export const HTML_ELEMENT_MESSAGES = {
 	main: __(
 		'The <main> element should be used for the primary content of your document only.',
-		'easy-slider'
+		'easy-slider2'
 	),
 	section: __(
 		"The <section> element should represent a standalone portion of the document that can't be better represented by another element.",
-		'easy-slider'
+		'easy-slider2'
 	),
 	aside: __(
 		"The <aside> element should represent a portion of a document whose content is only indirectly related to the document's main content.",
-		'easy-slider'
+		'easy-slider2'
 	),
 };
 
@@ -47,17 +47,17 @@ export const UNITS_SLIDER_SPEED_RANGE_CONTROL = {
 };
 
 export const TRANSITION_TYPES = [
-	{ label: __( 'None', 'easy-slider' ), value: 'none', property: '' },
-	{ label: __( 'Slide', 'easy-slider' ), value: 'slide', property: 'left' },
-	{ label: __( 'Fade', 'easy-slider' ), value: 'fade', property: 'opacity' },
+	{ label: __( 'None', 'easy-slider2' ), value: 'none', property: '' },
+	{ label: __( 'Slide', 'easy-slider2' ), value: 'slide', property: 'left' },
+	{ label: __( 'Fade', 'easy-slider2' ), value: 'fade', property: 'opacity' },
 ];
 
 export const MASKS_DROPDOWNMENU_PROPS = [
-	{ label: __('Waves', 'easy-slider'), value: 'waves' },
-	{ label: __('Wave', 'easy-slider'), value: 'wave' },
-	{ label: __('Fan', 'easy-slider'), value: 'fan' },
-	{ label: __('Triangle', 'easy-slider'), value: 'triangle' },
-	{ label: __('Paint', 'easy-slider'), value: 'paint' },
+	{ label: __('Waves', 'easy-slider2'), value: 'waves' },
+	{ label: __('Wave', 'easy-slider2'), value: 'wave' },
+	{ label: __('Fan', 'easy-slider2'), value: 'fan' },
+	{ label: __('Triangle', 'easy-slider2'), value: 'triangle' },
+	{ label: __('Paint', 'easy-slider2'), value: 'paint' },
 ];
 
 export const UNITS_MASKS_HEIGHT = [

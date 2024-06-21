@@ -4,12 +4,12 @@
  * Description:       Just another slider for Gutenberg. Customize your slides with core blocks or automatically generate them from posts or custom post types.
  * Requires at least: 6.5
  * Requires PHP:      7.0
- * Version:           0.9.1
+ * Version:           0.9.2
  * Author:            Jürgen Müller
  * Author URI:		  https://www.layart.org
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       easy-slider
+ * Text Domain:       easy-slider2
  *
  * @package LayArt
  */

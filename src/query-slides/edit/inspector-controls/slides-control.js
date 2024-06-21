@@ -9,14 +9,14 @@ export default function SlidesControl( {
 	return (
 		<>
 			<ToggleControl
-				label={ __( 'Use featured image', 'easy-slider' ) }
+				label={ __( 'Use featured image', 'easy-slider2' ) }
 				checked={ useFeaturedImgAsBackground }
 				onChange={ ( checked ) =>
 					setAttributes( { useFeaturedImgAsBackground: checked } )
 				}
 			/>
 			<ToggleControl
-				label={ __( 'Make slide a link ', 'easy-slider' ) }
+				label={ __( 'Make slide a link ', 'easy-slider2' ) }
 				checked={ makeSlideLink }
 				onChange={ ( checked ) =>
 					setAttributes( { makeSlideLink: checked } )

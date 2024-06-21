@@ -6,21 +6,21 @@ import { __ } from '@wordpress/i18n';
 
 const orderOptions = [
 	{
-		label: __( 'Newest to oldest', 'easy-slider' ),
+		label: __( 'Newest to oldest', 'easy-slider2' ),
 		value: 'date/desc',
 	},
 	{
-		label: __( 'Oldest to newest', 'easy-slider' ),
+		label: __( 'Oldest to newest', 'easy-slider2' ),
 		value: 'date/asc',
 	},
 	{
 		/* translators: label for ordering posts by title in ascending order */
-		label: __( 'A → Z', 'easy-slider' ),
+		label: __( 'A → Z', 'easy-slider2' ),
 		value: 'title/asc',
 	},
 	{
 		/* translators: label for ordering posts by title in descending order */
-		label: __( 'Z → A', 'easy-slider' ),
+		label: __( 'Z → A', 'easy-slider2' ),
 		value: 'title/desc',
 	},
 ];
@@ -28,7 +28,7 @@ function OrderControl( { order, orderBy, onChange } ) {
 	return (
 		<SelectControl
 			__nextHasNoMarginBottom
-			label={ __( 'Order by', 'easy-slider' ) }
+			label={ __( 'Order by', 'easy-slider2' ) }
 			value={ `${ orderBy }/${ order }` }
 			options={ orderOptions }
 			onChange={ ( value ) => {

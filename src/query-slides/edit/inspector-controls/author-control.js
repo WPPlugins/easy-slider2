@@ -71,7 +71,7 @@ function AuthorControl( { value, onChange } ) {
 	};
 	return (
 		<FormTokenField
-			label={ __( 'Authors', 'easy-slider' ) }
+			label={ __( 'Authors', 'easy-slider2' ) }
 			value={ sanitizedValue }
 			suggestions={ authorsInfo.names }
 			onChange={ onAuthorChange }

@@ -137,7 +137,7 @@ export default function QueryInspectorControls( props ) {
 	return (
 		<>
 			{ showSettingsPanel && (
-				<PanelBody title={ __( 'Settings', 'easy-slider' ) }>
+				<PanelBody title={ __( 'Settings', 'easy-slider2' ) }>
 					<SlidesControl
 						attributes={ attributes }
 						setAttributes={ setAttributes }
@@ -147,11 +147,11 @@ export default function QueryInspectorControls( props ) {
 							__nextHasNoMarginBottom
 							label={ __(
 								'Inherit query from template',
-								'easy-slider'
+								'easy-slider2'
 							) }
 							help={ __(
 								'Toggle to use the global query context that is set with the current template, such as an archive or search. Disable to customize the settings independently.',
-								'easy-slider'
+								'easy-slider2'
 							) }
 							checked={ !! inherit }
 							onChange={ ( value ) =>
@@ -164,11 +164,11 @@ export default function QueryInspectorControls( props ) {
 							__nextHasNoMarginBottom
 							options={ postTypesSelectOptions }
 							value={ postType }
-							label={ __( 'Post type', 'easy-slider' ) }
+							label={ __( 'Post type', 'easy-slider2' ) }
 							onChange={ onPostTypeChange }
 							help={ __(
 								'WordPress contains different types of content and they are divided into collections called “Post types”. By default there are a few different ones such as blog posts and pages, but plugins could add more.',
-								'easy-slider'
+								'easy-slider2'
 							) }
 						/>
 					) }
@@ -176,7 +176,7 @@ export default function QueryInspectorControls( props ) {
 						<>
 							<RangeControl
 								__nextHasNoMarginBottom
-								label={ __( 'Columns', 'easy-slider' ) }
+								label={ __( 'Columns', 'easy-slider2' ) }
 								value={ displayLayout.columns }
 								onChange={ ( value ) =>
 									setDisplayLayout( {
@@ -193,7 +193,7 @@ export default function QueryInspectorControls( props ) {
 								>
 									{ __(
 										'This column count exceeds the recommended amount and may cause visual breakage.',
-										'easy-slider'
+										'easy-slider2'
 									) }
 								</Notice>
 							) }
@@ -218,7 +218,7 @@ export default function QueryInspectorControls( props ) {
 			{ ! inherit && showFiltersPanel && (
 				<ToolsPanel
 					className="block-library-query-toolspanel__filters"
-					label={ __( 'Filters', 'easy-slider' ) }
+					label={ __( 'Filters', 'easy-slider2' ) }
 					resetAll={ () => {
 						setQuery( {
 							author: '',
@@ -232,7 +232,7 @@ export default function QueryInspectorControls( props ) {
 				>
 					{ showTaxControl && (
 						<ToolsPanelItem
-							label={ __( 'Taxonomies', 'easy-slider' ) }
+							label={ __( 'Taxonomies', 'easy-slider2' ) }
 							hasValue={ () =>
 								Object.values( taxQuery || {} ).some(
 									( terms ) => !! terms.length
@@ -249,7 +249,7 @@ export default function QueryInspectorControls( props ) {
 					{ showAuthorControl && (
 						<ToolsPanelItem
 							hasValue={ () => !! authorIds }
-							label={ __( 'Authors', 'easy-slider' ) }
+							label={ __( 'Authors', 'easy-slider2' ) }
 							onDeselect={ () => setQuery( { author: '' } ) }
 						>
 							<AuthorControl
@@ -261,12 +261,12 @@ export default function QueryInspectorControls( props ) {
 					{ showSearchControl && (
 						<ToolsPanelItem
 							hasValue={ () => !! querySearch }
-							label={ __( 'Keyword', 'easy-slider' ) }
+							label={ __( 'Keyword', 'easy-slider2' ) }
 							onDeselect={ () => setQuerySearch( '' ) }
 						>
 							<TextControl
 								__nextHasNoMarginBottom
-								label={ __( 'Keyword', 'easy-slider' ) }
+								label={ __( 'Keyword', 'easy-slider2' ) }
 								value={ querySearch }
 								onChange={ setQuerySearch }
 							/>
@@ -275,7 +275,7 @@ export default function QueryInspectorControls( props ) {
 					{ showParentControl && (
 						<ToolsPanelItem
 							hasValue={ () => !! parents?.length }
-							label={ __( 'Parents', 'easy-slider' ) }
+							label={ __( 'Parents', 'easy-slider2' ) }
 							onDeselect={ () => setQuery( { parents: [] } ) }
 						>
 							<ParentControl
