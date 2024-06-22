@@ -55,7 +55,7 @@ export const getPrevId = ( visibleId, count, distance = 1 ) => {
  * Returns Value and Unit from string
  *
  * @param {string}
- * @returns {{ val: number; unit: string; }}
+ * @returns {{ value: number; unit: string; }}
  */
 export const parseValue = (str) => {
 	const res = str.match(/(-?[\d.]+)([a-z%]*)/);

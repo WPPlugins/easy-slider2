@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
+import { useState, useRef, useEffect } from '@wordpress/element';
 import { useSelect, dispatch, select } from '@wordpress/data';
 import {
 	useBlockProps,
@@ -117,8 +117,8 @@ export default function Edit( {
 		} );
 	};
 
-	const [direction, setDirection ] = useState('');
 	const [transition, setTransition] = useState(false);
+	const directionRef = useRef('');
 	const transitionStyleRef = useRef( {} );
 	const newVisibleIdRef = useRef( 0 );
 	const carouselRef = useRef( null );
@@ -143,19 +143,17 @@ export default function Edit( {
 		if (Object.keys(transitionStyleRef.current).length === 0) {
 			sortSlides( newVisibleIdRef.current, attributes.slidesList.length );
 		} else { // TRANSITION
-			setDirection(direction);
+			directionRef.current = direction;
 			setTransition( true );
 		}	
 	};
 
 	const transitionend = (e) => {
 		e.stopPropagation();
-		e.preventDefault();
+		e.preventDefault();	
+		sortSlides(newVisibleIdRef.current, attributes.slidesList.length);
+		directionRef.current = '';
 		setTransition( false );
-		setDirection('');
-		setTimeout( () => {
-			sortSlides( newVisibleIdRef.current, attributes.slidesList.length ); // Set timeout to prevent flickering
-		}, 5 );
 	};
 
 	// Add transitionend EventListener
@@ -196,9 +194,9 @@ export default function Edit( {
 		className: [
 			'carousel',
 			attributes.transitionType,
-			direction
+			directionRef.current
 		],
-		style: transition ? transitionStyleRef.current : {},
+		style: (transition && directionRef.current) ? transitionStyleRef.current : {},
 	});
 
 	return (
@@ -251,7 +249,9 @@ export default function Edit( {
 								<UnitControl
 									value={ attributes.height }
 									units={ UNITS_HEIGHT }
-									onChange={ ( height ) => setAttributes( { height } ) }
+									onChange={(height) => height ?
+										setAttributes({ height }) : 
+										setAttributes({ height: ["0", parseValue(attributes.height).unit].join("") } )}
 									onUnitChange={
 										(unit, event) => setAttributes({ height: event.data.default + unit })
 									}
@@ -299,7 +299,13 @@ export default function Edit( {
 									<UnitControl
 										value={ attributes.transitionSpeed }
 										units={ UNITS_SPEED }
-										onChange={ ( transitionSpeed ) => setAttributes( { transitionSpeed } ) }
+										onChange={(transitionSpeed) => {
+											const unit = parseValue(attributes.transitionSpeed).unit;
+											const min = UNITS_TRANSITION_SPEED_RANGE_CONTROL[unit].min;
+											(transitionSpeed && parseValue(transitionSpeed).value >= min)
+												? setAttributes({ transitionSpeed })
+												: setAttributes({ transitionSpeed: [min, unit].join("") });
+										}}
 										onUnitChange={
 											( unit ) =>	setAttributes( { transitionSpeed: convertS2MS( attributes.transitionSpeed, unit	) } )
 										}
@@ -380,7 +386,9 @@ export default function Edit( {
 										<UnitControl
 											value={ attributes.sliderSpeed }
 											units={ UNITS_SPEED }
-											onChange={ ( sliderSpeed ) => setAttributes( { sliderSpeed } ) }
+											onChange={(sliderSpeed) => sliderSpeed ?
+												setAttributes({ sliderSpeed }) : 
+												setAttributes({ sliderSpeed: ["0", parseValue(attributes.sliderSpeed).unit].join("") } )}
 											onUnitChange={
 												( unit ) =>	setAttributes( { sliderSpeed: convertS2MS( attributes.sliderSpeed, unit	) } )
 											}

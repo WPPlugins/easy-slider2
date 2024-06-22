@@ -163,7 +163,9 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 								<UnitControl
 									value={ topMask?.height }
 									units={ UNITS_MASKS_HEIGHT }
-									onChange={(height) => setAttributes({ topMask: { ...topMask, height } })}
+									onChange={(height) => height ?
+										setAttributes({ topMask: { ...topMask, height } }) :
+										setAttributes({ topMask: { ...topMask, height: ["0", parseValue(topMask.height).unit].join("") } })}
 									onUnitChange={
                                         (unit, event) => setAttributes({ topMask: { ...topMask, height : event.data.default + unit } })
 									}
@@ -195,7 +197,9 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 								<UnitControl
 									value={ topMask?.width }
 									units={ UNITS_MASKS_WIDTH }
-									onChange={(width) => setAttributes({ topMask: { ...topMask, width } })}
+									onChange={(width) => width ?
+										setAttributes({ topMask: { ...topMask, width } }) :
+										setAttributes({ topMask: { ...topMask, width: ["0", parseValue(topMask.width).unit].join("") } })}
 									onUnitChange={
                                         (unit, event) => setAttributes({ topMask: { ...topMask, width : event.data.default + unit } })
 									}
@@ -227,7 +231,9 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 								<UnitControl
 									value={ topMask?.position }
 									units={ UNITS_MASKS_POSITION }
-									onChange={(position) => setAttributes({ topMask: { ...topMask, position } })}
+									onChange={(position) => position ?
+										setAttributes({ topMask: { ...topMask, position } }) :
+										setAttributes({ topMask: { ...topMask, position: ["0", parseValue(topMask.position).unit].join("") } })}
 									onUnitChange={
                                         (unit, event) => setAttributes({ topMask: { ...topMask, position : event.data.default + unit } })
 									}
@@ -282,7 +288,9 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 								<UnitControl
 									value={ bottomMask?.height }
 									units={ UNITS_MASKS_HEIGHT }
-									onChange={(height) => setAttributes({ bottomMask: { ...bottomMask, height } })}
+									onChange={(height) => height ?
+										setAttributes({ bottomMask: { ...bottomMask, height } }) :
+										setAttributes({ bottomMask: { ...bottomMask, height: ["0", parseValue(bottomMask.height).unit].join("") } })}
 									onUnitChange={
                                         (unit, event) => setAttributes({ bottomMask: { ...bottomMask, height : event.data.default + unit } })
 									}
@@ -314,7 +322,9 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 								<UnitControl
 									value={ bottomMask?.width }
 									units={ UNITS_MASKS_WIDTH }
-									onChange={(width) => setAttributes({ bottomMask: { ...bottomMask, width } })}
+									onChange={(width) => width ?
+										setAttributes({ bottomMask: { ...bottomMask, width } }) :
+										setAttributes({ bottomMask: { ...bottomMask, width: ["0", parseValue(bottomMask.width).unit].join("") } })}
 									onUnitChange={
                                         (unit, event) => setAttributes({ bottomMask: { ...bottomMask, width : event.data.default + unit } })
 									}
@@ -346,7 +356,9 @@ export function Masks({children, setAttributes, topMask, bottomMask}) {
 								<UnitControl
 									value={ bottomMask?.position }
 									units={ UNITS_MASKS_POSITION }
-									onChange={(position) => setAttributes({ bottomMask: { ...bottomMask, position } })}
+									onChange={(position) => position ?
+										setAttributes({ bottomMask: { ...bottomMask, position } }) :
+										setAttributes({ bottomMask: { ...bottomMask, position: ["0", parseValue(bottomMask.position).unit].join("") } })}
 									onUnitChange={
                                         (unit, event) => setAttributes({ bottomMask: { ...bottomMask, position : event.data.default + unit } })
 									}

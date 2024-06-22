@@ -3,7 +3,7 @@ Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              slider, carousel, image, query, custom
 Tested up to:      6.5
-Stable tag:        0.9.2
+Stable tag:        0.9.3
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,11 @@ Yes, let's see what you want to know. :)
 3. Add masks to top and/or bottom.
 
 == Changelog ==
+
+= 0.9.3 =
+* Fix: backend – sanitize input transition speed – 0ms wrecked autoplay
+* Fix: backend – error on deleting all digits from UnitControls
+* Fix: backend - rare slide flickering after transition
 
 = 0.9.2 =
 * Fix: textdomain (for translation)
