@@ -4,7 +4,7 @@ export const PausePlayBtn = ({ isPlaying = true, onClick }) => {
     return (
         <SVG
             onClick={onClick}
-            className={isPlaying ? 'button pause' : 'button play'}
+            className={isPlaying ? 'la-button pause' : 'la-button play'}
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 500 500"
             width="5rem"
@@ -36,7 +36,7 @@ export const PausePlayBtn = ({ isPlaying = true, onClick }) => {
 
 export const Spinner = ({ percentage = 0 }) => {
     return (
-        <SVG className="spinner" viewBox="0 0 48 48">
+        <SVG className="la-spinner" viewBox="0 0 48 48">
             <Circle
                 cx="24"
                 cy="24"
@@ -62,7 +62,7 @@ export const NextPrevBtns = ({ onClick }) => {
             return (
                 <SVG
                     onClick={(e) => { onClick(e, button.type) }}
-                    className={"arrow " + button.type}
+                    className={"la-arrow " + button.type}
                     viewBox="0 0 500 500"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
@@ -89,7 +89,7 @@ export const Dots = ( { count = 0, active = 0, onClick } ) => {
 		for ( let index = 0; index < count; index++ ) {
 			content.push(
 				<span
-					className={	active === index ? 'dot active' : 'dot' }
+					className={	active === index ? 'la-dot active' : 'la-dot' }
 					onClick={ () => { onClick( index );	} }
 				></span>
 			);

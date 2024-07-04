@@ -254,7 +254,7 @@ class Carousel {
 	 * Initializes Next/Previous Buttons and Event Listeners
 	 */
 	#initNextPrevBtns() {
-		this.#nextPrevBtns = this.#wrapper.querySelectorAll('.arrow');
+		this.#nextPrevBtns = this.#wrapper.querySelectorAll('.la-arrow');
 
 		// EventListeners for nextPrevBtns if they are present
 		this.#nextPrevBtns.forEach((btn, index) => {
@@ -274,7 +274,7 @@ class Carousel {
 	
 		for (let index = 0; index < this.#count; index++) {
 			let dot = document.createElement('span');
-			dot.classList.add('dot');
+			dot.classList.add('la-dot');
 			this.#dots.appendChild(dot);
 		}
 		this.#wrapper.appendChild(this.#dots);
@@ -298,7 +298,7 @@ class Carousel {
 	 * Initializes Spinner and EventListeners
 	 */
 	#initSpinner() {
-		this.#spinner = this.#wrapper.querySelector( '.spinner' );
+		this.#spinner = this.#wrapper.querySelector( '.la-spinner' );
 
 		if (this.#spinner) {
 			// EVENT LISTENER FOR SPINNER
@@ -313,7 +313,7 @@ class Carousel {
 	 */
 	#initPausePlayBtn() {
 
-		this.#pausePlayBtn = this.#wrapper.querySelector( '.button' );
+		this.#pausePlayBtn = this.#wrapper.querySelector( '.la-button' );
 
 		// PAUSE/PLAY Button
 		if ( this.#pausePlayBtn ) {
@@ -367,7 +367,7 @@ class Carousel {
 	}
 
 	/**
-	 * Transition 'right' = button prev  or  'left' = button next
+	 * Transition 'right' = la-button prev  or  'left' = la-button next
 	 *
 	 * @param {string} [direction='left'] 'right' or 'left'
 	 * @param {integer} [distance=1] How many slides to the left or right // only used by dots

@@ -97,7 +97,7 @@
 *****************/
 
 /* ARROWS */
-.wp-block-la-slider .arrow {
+.wp-block-la-slider .la-arrow {
 	cursor: pointer;
 	position: absolute;
 	top: 50%;
@@ -110,11 +110,11 @@
 	z-index: 2;
 }
 
-.wp-block-la-slider .arrow.prev {
+.wp-block-la-slider .la-arrow.prev {
 	left: 1rem;
 }
 
-.wp-block-la-slider .arrow.next {
+.wp-block-la-slider .la-arrow.next {
 	right: 1rem;
 }
 
@@ -129,7 +129,7 @@
 	z-index: 2;
 }
 
-.wp-block-la-slider .dots .dot {
+.wp-block-la-slider .dots .la-dot {
 	cursor: pointer;
 	width: 1rem;
 	height: 1rem;
@@ -140,12 +140,12 @@
 	transition: var(--controls-transition);
 }
 
-.wp-block-la-slider .dots .dot.active {
+.wp-block-la-slider .dots .la-dot.active {
 	opacity: var(--controls-hover-opacity);
 }
 
 /* PAUSE/PLAY BUTTON */
-.wp-block-la-slider .button {
+.wp-block-la-slider .la-button {
 	position: absolute;
 	left: 50%;
 	top: 50%;
@@ -157,17 +157,17 @@
 	z-index: 2;
 }
 
-.wp-block-la-slider .button.pause .play,
-.wp-block-la-slider .button.play .pause {
+.wp-block-la-slider .la-button.pause .play,
+.wp-block-la-slider .la-button.play .pause {
 	display: none;
 }
 
-.wp-block-la-slider .button.play {
+.wp-block-la-slider .la-button.play {
 	opacity: var(--controls-opacity);
 }
 
 /* SPINNER */
-.wp-block-la-slider .spinner {
+.wp-block-la-slider .la-spinner {
 	position: absolute;
 	top: 1rem;
 	right: 1rem;
@@ -180,13 +180,13 @@
 /* HOVER */
 @media (hover: hover) {
 
-	.wp-block-la-slider:hover .button {
+	.wp-block-la-slider:hover .la-button {
 		opacity: var(--controls-opacity);
 	}
 
-	.wp-block-la-slider .arrow:hover,
-	.wp-block-la-slider .dots .dot:hover,
-	.wp-block-la-slider .button:hover {
+	.wp-block-la-slider .la-arrow:hover,
+	.wp-block-la-slider .dots .la-dot:hover,
+	.wp-block-la-slider .la-button:hover {
 		opacity: var(--controls-hover-opacity);
 	}
 }
