@@ -9,6 +9,7 @@ export default function SlidesControl( {
 	return (
 		<>
 			<ToggleControl
+				__nextHasNoMarginBottom
 				label={ __( 'Use featured image', 'easy-slider2' ) }
 				checked={ useFeaturedImgAsBackground }
 				onChange={ ( checked ) =>
@@ -16,6 +17,7 @@ export default function SlidesControl( {
 				}
 			/>
 			<ToggleControl
+				__nextHasNoMarginBottom
 				label={ __( 'Make slide a link ', 'easy-slider2' ) }
 				checked={ makeSlideLink }
 				onChange={ ( checked ) =>

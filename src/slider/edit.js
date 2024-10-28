@@ -342,6 +342,7 @@ export default function Edit( {
 										onChange={ ( isShowNextPrevBtns ) =>
 											setAttributes( { isShowNextPrevBtns } )
 										}
+										__nextHasNoMarginBottom
 									/>
 								</Spacer>
 							</FlexItem>
@@ -355,6 +356,7 @@ export default function Edit( {
 										onChange={ ( isShowDots ) =>
 											setAttributes( { isShowDots } )
 										}
+										__nextHasNoMarginBottom
 									/>
 								</Spacer>
 							</FlexItem>

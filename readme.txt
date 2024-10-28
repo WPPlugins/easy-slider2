@@ -2,8 +2,8 @@
 Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              slider, carousel, image, query, custom
-Tested up to:      6.6
-Stable tag:        0.9.4
+Tested up to:      6.7
+Stable tag:        0.9.5
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,9 @@ Yes, let's see what you want to know. :)
 3. Add masks to top and/or bottom.
 
 == Changelog ==
+
+= 0.9.5 =
+* Minor changes
 
 = 0.9.4 =
 * Renamed some CSS-Classes to avoid problems
