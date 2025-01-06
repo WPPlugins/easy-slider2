@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "la/query-slides",
-  "version": "0.9.6",
+  "version": "0.9.7",
   "title": "Query Slides",
   "category": "media",
   "icon": "format-gallery",

@@ -4,7 +4,7 @@
  * Description:       Just another slider for Gutenberg. Customize your slides with core blocks or automatically generate them from posts or custom post types.
  * Requires at least: 6.5
  * Requires PHP:      7.2
- * Version:           0.9.6
+ * Version:           0.9.7
  * Author:            Jürgen Müller
  * Author URI:		  https://www.layart.org
  * License:           GPL-2.0-or-later
@@ -25,24 +25,41 @@ function laes_easy_slider_block_init() {
 }
 add_action( 'init', 'laes_easy_slider_block_init' );
 
-
-/*
-** Admin Notice on Classic Themes.
-*/
+/**
+ * Admin Notice on Classic Themes.
+ *
+ * @return void
+ */
 function laes_easy_slider_admin_notice() {
 	if ( wp_is_block_theme() ) {
 		return;
 	}
 	global $pagenow;
-	echo '<pre>'.$pagenow.'</pre>';
 	if ($pagenow !== 'plugins.php' && $pagenow !== 'themes.php') {
 		return;
 	}
 
 	echo '<div class="notice notice-warning">';
 	echo '<p>';
-	_e( 'Warning: The Plugin "Easy Slider" was built for Wordpress Block Themes (e.g. Twenty Twenty-Five) and won\'t work properly with your Classic Theme.', 'easy-slider2' );
+	_e( 'Warning: The Plugin "Easy Slider" was built for Wordpress Block Themes (e.g. Twenty Twenty-Five) and may won\'t work properly with your Classic Theme.', 'easy-slider2' );
 	echo '</p>';
 	echo '</div>';
 }
 add_action( 'admin_notices', 'laes_easy_slider_admin_notice' );
+
+
+/**
+ * Add Theme Support for Classic Themes // Experimental
+ *
+ * @return void
+ */
+function laes_easy_slider_theme_setup() {
+	if ( wp_is_block_theme() ) {
+		return;
+	}
+    add_theme_support( 'appearance-tools' );
+	add_theme_support( 'wp-block-styles' );
+	add_theme_support( 'custom-spacing' );
+}
+
+add_action('after_setup_theme','laes_easy_slider_theme_setup');
