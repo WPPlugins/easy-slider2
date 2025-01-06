@@ -3,7 +3,7 @@ Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              slider, carousel, image, query, custom
 Tested up to:      6.7
-Stable tag:        0.9.5
+Stable tag:        0.9.6
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -11,7 +11,7 @@ Just another slider for Gutenberg. Customize your slides with core blocks or aut
 
 == Description ==
 
-Easy Slider allows you to create stunning sliders with ease, fully integrated into the Gutenberg editor. With its user-friendly interface and robust features, you can create a variety of sliders to enhance the visual appeal of your website.
+Easy Slider allows you to create stunning sliders with ease, fully integrated into the Gutenberg editor. With its user-friendly interface and robust features, you can create a variety of sliders to enhance the visual appeal of your website. Only optimized for Block-Themes.
 
 ## Transition Types and Speed
 Easy Slider offers two transition types: slide and fade. The transition speed can be customized to suit your preferences, allowing you to control the pace of your slider.
@@ -47,9 +47,9 @@ Easy Slider also allows you to create multiple slides using a query. You can que
 
 == Frequently Asked Questions ==
 
-= Will there be any FAQ? =
+= Something is not working!? =
 
-Yes, let's see what you want to know. :)
+Easy Slider was developed for Wordpress Block-Themes like twenty-twenty-five. If you have any Problems on a Block-Theme, please contact me. :)
 
 
 == Screenshots ==
@@ -59,6 +59,9 @@ Yes, let's see what you want to know. :)
 3. Add masks to top and/or bottom.
 
 == Changelog ==
+
+= 0.9.6 =
+* Added warning-notice for classic themes
 
 = 0.9.5 =
 * Minor changes
