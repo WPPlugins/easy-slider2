@@ -2,8 +2,8 @@
 Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              slider, carousel, image, query, custom
-Tested up to:      6.7
-Stable tag:        0.9.7
+Tested up to:      6.8
+Stable tag:        0.9.8
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,9 @@ Easy Slider was developed for Wordpress Block-Themes like twenty-twenty-five. If
 3. Add masks to top and/or bottom.
 
 == Changelog ==
+
+= 0.9.8 =
+* Minor changes
 
 = 0.9.7 =
 * Added theme supports for classic themes for better compatibility

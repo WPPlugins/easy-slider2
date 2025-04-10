@@ -186,7 +186,9 @@ function TaxonomyItem( { taxonomy, termIds, onChange } ) {
 				suggestions={ suggestions }
 				displayTransform={ decodeEntities }
 				onChange={ onTermsChange }
-				__experimentalShowHowTo={ false }
+				__experimentalShowHowTo={false}
+				__next40pxDefaultSize
+				__nextHasNoMarginBottom
 			/>
 		</div>
 	);

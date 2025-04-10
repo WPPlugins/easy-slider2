@@ -137,7 +137,9 @@ function ParentControl( { parents, postType, onChange } ) {
 			onInputChange={ debouncedSearch }
 			suggestions={ suggestions }
 			onChange={ onParentChange }
-			__experimentalShowHowTo={ false }
+			__experimentalShowHowTo={false}
+			__next40pxDefaultSize
+			__nextHasNoMarginBottom
 		/>
 	);
 }

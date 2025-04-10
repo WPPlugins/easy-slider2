@@ -162,6 +162,7 @@ export default function QueryInspectorControls( props ) {
 					{ showPostTypeControl && (
 						<SelectControl
 							__nextHasNoMarginBottom
+							__next40pxDefaultSize
 							options={ postTypesSelectOptions }
 							value={ postType }
 							label={ __( 'Post type', 'easy-slider2' ) }
@@ -268,7 +269,8 @@ export default function QueryInspectorControls( props ) {
 								__nextHasNoMarginBottom
 								label={ __( 'Keyword', 'easy-slider2' ) }
 								value={ querySearch }
-								onChange={ setQuerySearch }
+								onChange={setQuerySearch}
+								__next40pxDefaultSize
 							/>
 						</ToolsPanelItem>
 					) }
