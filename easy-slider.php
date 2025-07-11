@@ -4,7 +4,7 @@
  * Description:       Just another slider for Gutenberg. Customize your slides with core blocks or automatically generate them from posts or custom post types.
  * Requires at least: 6.5
  * Requires PHP:      7.2
- * Version:           0.9.8
+ * Version:           1.0.0
  * Author:            Jürgen Müller
  * Author URI:		  https://www.layart.org
  * License:           GPL-2.0-or-later
@@ -41,7 +41,7 @@ function laes_easy_slider_admin_notice() {
 
 	echo '<div class="notice notice-warning">';
 	echo '<p>';
-	_e( 'Warning: The Plugin "Easy Slider" was built for Wordpress Block Themes (e.g. Twenty Twenty-Five) and may won\'t work properly with your Classic Theme.', 'easy-slider2' );
+	esc_html_e( 'Warning: The Plugin "Easy Slider" was built for Wordpress Block Themes (e.g. Twenty Twenty-Five) and may won\'t work properly with your Classic Theme.', 'easy-slider2' );
 	echo '</p>';
 	echo '</div>';
 }

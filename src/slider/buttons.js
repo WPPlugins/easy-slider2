@@ -59,14 +59,16 @@ export const NextPrevBtns = ({ onClick }) => {
 
     return (
         buttons.map((button) => {
+            const handleClick = (e) => onClick(e, button.type);
             return (
                 <SVG
-                    onClick={(e) => { onClick(e, button.type) }}
+                    onClick={handleClick}
                     className={"la-arrow " + button.type}
                     viewBox="0 0 500 500"
                     xmlns="http://www.w3.org/2000/svg"
                     width="40"
                     height="40"
+                    style={{ cursor: 'pointer' }}
                 >
                     <Path
                         stroke="black"

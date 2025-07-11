@@ -31,6 +31,7 @@ function SlideTemplateInnerBlocks( props ) {
 	const slideIndex =
 		slidesList?.findIndex( ( number ) => number === index ) + postIndex;
 	const classNames = ['wp-block-la-slide'];
+
 	if (
 		visibleId === slideIndex ||
 		( isSelected && postIndex === 0 ) ||
@@ -53,9 +54,12 @@ function SlideTemplateInnerBlocks( props ) {
 			: {},
 	} );
 	const innerBlocksProps = useInnerBlocksProps( blockProps );
-	const blockPreview = useBlockPreview( { blocks, props: innerBlocksProps } );
+	const blockPreview = useBlockPreview({ blocks, props: innerBlocksProps });
+
 	if ( postIndex === 0 ) {
-		return <div { ...innerBlocksProps } />;
+		return <div
+			{...innerBlocksProps}
+		/>;
 	}
 	return (
 		<div
@@ -240,11 +244,11 @@ export default function SlideTemplateEdit( {
 
 	return (
 		<>
-			{ blockContexts &&
-				blockContexts.map( ( blockContext, i ) => (
+			{isSelected && blockContexts &&
+				blockContexts.slice(0,1).map ( ( blockContext, i ) => (
 					<BlockContextProvider
 						key={ blockContext.postId }
-						value={ blockContext }
+						value={blockContext}
 					>
 						<SlideTemplateInnerBlocks
 							blocks={ blocks }
@@ -259,7 +263,30 @@ export default function SlideTemplateEdit( {
 							}
 						/>
 					</BlockContextProvider>
-				) ) }
+				))
+			}
+			
+			{!isSelected && blockContexts &&
+				blockContexts.map( ( blockContext, i ) => (
+					<BlockContextProvider
+						key={ blockContext.postId }
+						value={blockContext}
+					>
+						<SlideTemplateInnerBlocks
+							blocks={ blocks }
+							index={ index }
+							context={ context }
+							postIndex={ i }
+							isSelected={ isSelected }
+							hasSelected={ hasSelected }
+							backgroundImage={ blockContext.featuredImage }
+							useFeaturedImgAsBackground={
+								attributes.useFeaturedImgAsBackground
+							}
+						/>
+					</BlockContextProvider>
+				))
+			}
 		</>
 	);
 }

@@ -3,7 +3,7 @@ Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              slider, carousel, image, query, custom
 Tested up to:      6.8
-Stable tag:        0.9.8
+Stable tag:        1.0.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,11 +60,16 @@ Easy Slider was developed for Wordpress Block-Themes like twenty-twenty-five. If
 
 == Changelog ==
 
+= 1.0.0 =
+* Fix: backend - prevent editor dirty state on slide transition.
+* Fix: backend - Query Slides: Corrected positioning of the toolbar panel and block overlays while editing.
+* Fix: backend - clickable prev/next and pause/play buttons
+
 = 0.9.8 =
 * Minor changes
 
 = 0.9.7 =
-* Added theme supports for classic themes for better compatibility
+* Added theme supports for classic themes for better compatibility.
 
 = 0.9.6 =
 * Added warning-notice for classic themes

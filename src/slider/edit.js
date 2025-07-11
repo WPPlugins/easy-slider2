@@ -1,6 +1,19 @@
+/**
+ * WordPress Easy Slider2 Block Editor Component
+ * 
+ * This component handles the editing interface for the Easy Slider2 block.
+ * It provides functionality for:
+ * - Managing slides and their order
+ * - Handling slide transitions with different animation types
+ * - Configuring slider settings (autoplay, navigation, timing)
+ * - Managing UI state during transitions without triggering editor dirty state
+ * 
+ * @package easy-slider2
+ */
+
 import { __ } from '@wordpress/i18n';
 import { useState, useRef, useEffect } from '@wordpress/element';
-import { useSelect, dispatch, select } from '@wordpress/data';
+import { useSelect, useDispatch, dispatch, select } from '@wordpress/data';
 import {
 	useBlockProps,
 	useInnerBlocksProps,
@@ -39,188 +52,251 @@ import {
 
 import './editor.scss';
 
-export default function Edit( {
-	attributes,
-	setAttributes,
-	clientId,
-	isSelected,
-} ) {
-	const { hasSelected, selectedBlockClientId, blockOrder, innerBlocks } =
-		useSelect( ( select ) => ( {
-			hasSelected: select( 'core/block-editor' ).hasSelectedInnerBlock( clientId,	true ),
-			selectedBlockClientId: select( 'core/block-editor' ).getSelectedBlockClientId(),
-			blockOrder: select( 'core/block-editor' ).getBlockOrder( clientId ),
-			innerBlocks: select( 'core/block-editor' ).getBlocks( clientId ),
-		} ) );
+/**
+ * Main editor component for the slider block
+ * 
+ * @param {Object} props               Component props
+ * @param {Object} props.attributes    Block attributes
+ * @param {Function} props.setAttributes Function to update block attributes
+ * @param {string} props.clientId      Block client ID
+ * @param {boolean} props.isSelected   Whether the block is selected
+ * @return {JSX.Element}               Component to render
+ */
+export default function Edit({
+    attributes,
+    setAttributes,
+    clientId,
+    isSelected,
+}) {
+    // Get editor selection state and inner blocks for managing slides
+    const { hasSelected, selectedBlockClientId, blockOrder, innerBlocks } =
+        useSelect((select) => ({
+            hasSelected: select('core/block-editor').hasSelectedInnerBlock(clientId, true),
+            selectedBlockClientId: select('core/block-editor').getSelectedBlockClientId(),
+            blockOrder: select('core/block-editor').getBlockOrder(clientId),
+            innerBlocks: select('core/block-editor').getBlocks(clientId),
+        }));
+    
+    // Access special non-persistent attribute changes API to prevent dirty state
+    const { __unstableMarkNextChangeAsNotPersistent } = useDispatch('core/block-editor');
 
-	useEffect( () => {
-		//Create the slidesList: A map to find out what the real index of each slide is
-		const slidesList = [];
-		let dirty = false; // on ungrouping inner Blocks it triggered an endless loop / so just setAttribute if array has changed
-		let i = 0;
-		innerBlocks.forEach( ( block ) => {
-			if ( block.name === 'la/query-slides' ) {
-				for ( let j = 0; j < block.attributes.countSlides; j++ ) {
-					if ( attributes.slidesList[ slidesList.length ] !== i ) {
-						dirty = true;
-					}
-					slidesList.push( i );
-				}
-				i++;
-			} else if ( block.name === 'la/slide' ) {
-				if ( attributes.slidesList[ slidesList.length ] !== i ) {
-					dirty = true;
-				}
-				slidesList.push( i );
-				i++;
-			}
-		} );
-		if ( attributes.slidesList.length !== slidesList.length ) {
-			dirty = true;
-		}
-		if ( dirty ) {
-			setAttributes( { slidesList } );
-		}
+    /**
+     * Effect to manage slides list and selection state
+     * 
+     * This handles:
+     * 1. Building the slidesList map to track slide indexes
+     * 2. Showing the selected slide when a user selects an inner block
+     */
+    useEffect(() => {
+        //Create the slidesList: A map to find out what the real index of each slide is
+        const slidesList = [];
+        let dirty = false; // on ungrouping inner Blocks it triggered an endless loop / so just setAttribute if array has changed
+        let i = 0;
+        innerBlocks.forEach((block) => {
+            if (block.name === 'la/query-slides') {
+                for (let j = 0; j < block.attributes.countSlides; j++) {
+                    if (attributes.slidesList[slidesList.length] !== i) {
+                        dirty = true;
+                    }
+                    slidesList.push(i);
+                }
+                i++;
+            } else if (block.name === 'la/slide') {
+                if (attributes.slidesList[slidesList.length] !== i) {
+                    dirty = true;
+                }
+                slidesList.push(i);
+                i++;
+            }
+        });
+        if (attributes.slidesList.length !== slidesList.length) {
+            dirty = true;
+        }
+        if (dirty) {
+            // Use non-persistent change to prevent unnecessary dirty state
+            __unstableMarkNextChangeAsNotPersistent();
+            setAttributes({ slidesList });
+        }
 
-		/**
-		 * If a Slide is selected or has selected inner Blocks,
-		 * get index of inner Block and sort slides to show the selected
-		 */
-		if ( hasSelected && selectedBlockClientId ) {
-			let index = -1;
-			index = innerBlocks.findIndex( ( block ) =>
-				select( 'core/block-editor' ).isBlockSelected( block.clientId )
-			);
-			if ( index === -1 ) {
-				index = innerBlocks.findIndex( ( block ) =>
-					select( 'core/block-editor' ).hasSelectedInnerBlock( block.clientId, true )
-				);
-			}
-			const slideIndex = slidesList.findIndex(
-				( number ) => number === index
-			);
-			newVisibleIdRef.current = slideIndex;
-			sortSlides( slideIndex, slidesList.length );
-		}
-	}, [ selectedBlockClientId, blockOrder, innerBlocks ] );
+        /**
+         * If a Slide is selected or has selected inner Blocks,
+         * get index of inner Block and sort slides to show the selected
+         */
+        if (hasSelected && selectedBlockClientId) {
+            let index = -1;
+            index = innerBlocks.findIndex((block) =>
+                select('core/block-editor').isBlockSelected(block.clientId)
+            );
+            if (index === -1) {
+                index = innerBlocks.findIndex((block) =>
+                    select('core/block-editor').hasSelectedInnerBlock(block.clientId, true)
+                );
+            }
+            const slideIndex = slidesList.findIndex(
+                (number) => number === index
+            );
+            newVisibleIdRef.current = slideIndex;
+            sortSlides(slideIndex, slidesList.length);
+        }
+    }, [selectedBlockClientId, blockOrder, innerBlocks]);
 
-	/** On start sort visible, next, and prev slide and set transitionStyle */
-	useEffect( () => {
-		sortSlides(0, attributes.slidesList.length);
-	}, [] );
+    /** Initialize the slider by sorting slides on component mount */
+    useEffect(() => {
+        sortSlides(0, attributes.slidesList.length);
+    }, []);
 
-	const sortSlides = ( newVisibleId, count ) => {
-		setAttributes( {
-			visibleId: newVisibleId,
-			nextId: getNextId( newVisibleId, count ),
-			prevId: getPrevId( newVisibleId, count ),
-		} );
-	};
+    /**
+     * Updates the visible, next and previous slide IDs
+     * 
+     * @param {number} newVisibleId - Index of slide to make visible
+     * @param {number} count - Total count of slides
+     */
+    const sortSlides = (newVisibleId, count) => {
+        // Mark this change as non-persistent (won't trigger dirty state)
+        __unstableMarkNextChangeAsNotPersistent();
+        setAttributes({
+            visibleId: newVisibleId,
+            nextId: getNextId(newVisibleId, count),
+            prevId: getPrevId(newVisibleId, count),
+        });
+    };
 
-	const [transition, setTransition] = useState(false);
-	const directionRef = useRef('');
-	const transitionStyleRef = useRef( {} );
-	const newVisibleIdRef = useRef( 0 );
-	const carouselRef = useRef( null );
+    // State and refs for managing transitions
+    const [transition, setTransition] = useState(false);
+    const directionRef = useRef('');
+    const transitionStyleRef = useRef({});
+    const newVisibleIdRef = useRef(0);
+    const carouselRef = useRef(null);
 
-	const handleTransition = (newVisibleId, direction = 'left', distance = 1) => {
-		
-		// Special case if only two slides
-		if ( direction === 'right' && attributes.slidesList.length === 2 ) {
-			setAttributes( { prevId: newVisibleId, nextId: -1 } );
-		}
+    /**
+     * Handles slide transitions with optional animation
+     * 
+     * @param {number} newVisibleId - Index of slide to transition to
+     * @param {string} direction - Direction of transition ('left' or 'right')
+     * @param {number} distance - Number of slides to move
+     */
+    const handleTransition = (newVisibleId, direction = 'left', distance = 1) => {
+        
+        // Special case if only two slides
+        if (direction === 'right' && attributes.slidesList.length === 2) {
+            __unstableMarkNextChangeAsNotPersistent();
+            setAttributes({ prevId: newVisibleId, nextId: -1 });
+        }
 
-		if ( distance > 1 ) {
-			if ( direction === 'left' ) {
-				setAttributes( { nextId: newVisibleId, prevId: -1 } );
-			} else {
-				setAttributes( { prevId: newVisibleId, nextId: -1 } );
-			}
-		}
-		newVisibleIdRef.current = newVisibleId;
+        if (distance > 1) {
+            __unstableMarkNextChangeAsNotPersistent();
+            if (direction === 'left') {
+                setAttributes({ nextId: newVisibleId, prevId: -1 });
+            } else {
+                setAttributes({ prevId: newVisibleId, nextId: -1 });
+            }
+        }
+        newVisibleIdRef.current = newVisibleId;
 
-		// NO TRANSITION
-		if (Object.keys(transitionStyleRef.current).length === 0) {
-			sortSlides( newVisibleIdRef.current, attributes.slidesList.length );
-		} else { // TRANSITION
-			directionRef.current = direction;
-			setTransition( true );
-		}	
-	};
+        // Determine if we need a transition animation
+        if (Object.keys(transitionStyleRef.current).length === 0) {
+            // NO TRANSITION
+            sortSlides(newVisibleIdRef.current, attributes.slidesList.length);
+        } else {
+            // WITH TRANSITION
+            directionRef.current = direction;
+            setTransition(true);
+        }	
+    };
 
-	const transitionend = (e) => {
-		e.stopPropagation();
-		e.preventDefault();	
-		sortSlides(newVisibleIdRef.current, attributes.slidesList.length);
-		directionRef.current = '';
-		setTransition( false );
-	};
+    /**
+     * Event handler for the transition end event
+     * Updates the slide order after transition completes
+     * 
+     * @param {Event} e - TransitionEnd event object
+     */
+    const transitionend = (e) => {
+        e.stopPropagation();
+        e.preventDefault();	
+        sortSlides(newVisibleIdRef.current, attributes.slidesList.length);
+        directionRef.current = '';
+        setTransition(false);
+    };
 
-	// Add transitionend EventListener
-	useEffect( () => {
-		if ( carouselRef.current ) {
-			carouselRef.current.addEventListener( 'transitionend', transitionend );
+    /**
+     * Effect to add/remove the transitionend event listener
+     * Ensures proper cleanup on unmount
+	 * Dependency, attributes.slidesList.length -> !important to remove stutter transitioning between first and last slide after slides are added or deleted!
+     */
+	useEffect(() => {
+		if (carouselRef.current) {
+			carouselRef.current.addEventListener('transitionend', transitionend);
 		}
 		return () => {
-			carouselRef.current?.removeEventListener( 'transitionend', transitionend );
+			carouselRef.current?.removeEventListener('transitionend', transitionend);
 		};
-	}, [ carouselRef, attributes.slidesList.length ] );
+	}, [carouselRef, attributes.slidesList.length]);
 
-	// build transition Style
-	useEffect(() => {
-		if (attributes.transitionType === 'none') {
-			transitionStyleRef.current = {};
-		} else {
-			// find the css property to animate // empty "", left, opacity
-			const property = TRANSITION_TYPES.find(
-				(obj) => { return obj.value === attributes.transitionType }
-			).property;
-			transitionStyleRef.current = { transition: [property, attributes.transitionSpeed, 'ease-in-out'].join(" ") };
-		}
-	}, [attributes.transitionType, attributes.transitionSpeed]);
+    /**
+     * Effect to build the CSS transition style based on transition type and speed
+     */
+    useEffect(() => {
+        if (attributes.transitionType === 'none') {
+            transitionStyleRef.current = {};
+        } else {
+            // Find the CSS property to animate (empty "", left, opacity)
+            const property = TRANSITION_TYPES.find(
+                (obj) => { return obj.value === attributes.transitionType }
+            ).property;
+            transitionStyleRef.current = { transition: [property, attributes.transitionSpeed, 'ease-in-out'].join(" ") };
+        }
+    }, [attributes.transitionType, attributes.transitionSpeed]);
 
-	// Create the Slide Template
-	const addSlide = ( template ) => {
-		if ( isSelected ) {
-			const slideBlock = createBlocksFromInnerBlocksTemplate( template );
-			dispatch( 'core/block-editor' ).insertBlocks( slideBlock, undefined, clientId );
-		}
-	};
+    /**
+     * Adds a new slide or query slides block to the slider
+     * 
+     * @param {Array} template - Block template configuration
+     */
+    const addSlide = (template) => {
+        if (isSelected) {
+            const slideBlock = createBlocksFromInnerBlocksTemplate(template);
+            dispatch('core/block-editor').insertBlocks(slideBlock, undefined, clientId);
+        }
+    };
 
-	const blockProps = useBlockProps({
-		style: { height: attributes.height },
-	} );
-	const { children, ...innerBlocksProps } = useInnerBlocksProps( {
-		className: [
-			'carousel',
-			attributes.transitionType,
-			directionRef.current
-		],
-		style: (transition && directionRef.current) ? transitionStyleRef.current : {},
-	});
+    // Setup block props and inner blocks props
+    const blockProps = useBlockProps({
+        style: { height: attributes.height },
+    });
+    const { children, ...innerBlocksProps } = useInnerBlocksProps({
+        className: [
+            'carousel',
+            attributes.transitionType,
+            directionRef.current
+        ],
+        style: (transition && directionRef.current) ? transitionStyleRef.current : {},
+    });
 
-	return (
-		<>
-			<div {...blockProps}>
-				<Masks
-					setAttributes={setAttributes}
-					topMask={attributes.topMask}
-					bottomMask={attributes.bottomMask}
-				>
-					<div { ...innerBlocksProps } ref={ carouselRef }>
-						{ children }
-					</div>
-				</Masks>
-				<Controls
-					attributes={ attributes }
-					onHandleTransition={handleTransition}
-					isSelected={ isSelected }
-					hasSelected={ hasSelected }
-					newVisibleIdRef={ newVisibleIdRef }
-				/>
-			</div>
+    // Component render with controls, masks, and inspector panels
+    return (
+        <>
+            {/* Main slider container */}
+            <div {...blockProps}>
+                <Masks
+                    setAttributes={setAttributes}
+                    topMask={attributes.topMask}
+                    bottomMask={attributes.bottomMask}
+                >
+                    <div {...innerBlocksProps} ref={carouselRef}>
+                        {children}
+                    </div>
+                </Masks>
+                <Controls
+                    attributes={attributes}
+                    onHandleTransition={handleTransition}
+                    isSelected={isSelected}
+                    hasSelected={hasSelected}
+                    newVisibleIdRef={newVisibleIdRef}
+                />
+            </div>
 
-			<BlockControls>
+            {/* Block toolbar controls for adding slides */}
+            <BlockControls>
 				<ToolbarGroup>
 					<ToolbarButton
 						icon="plus"
@@ -241,7 +317,8 @@ export default function Edit( {
 				</ToolbarGroup>
 			</BlockControls>
 
-			<InspectorControls>
+            {/* Inspector sidebar controls for slider settings */}
+            <InspectorControls>
 				<Panel>
 					<PanelBody title={__('Settings', 'easy-slider2')}>
 						<Flex>

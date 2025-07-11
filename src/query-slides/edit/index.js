@@ -1,31 +1,22 @@
 /**
  * WordPress dependencies
  */
-import { useSelect } from '@wordpress/data';
 import { useState } from '@wordpress/element';
-import { store as blockEditorStore } from '@wordpress/block-editor';
 
 /**
  * Internal dependencies
  */
 import QueryContent from './query-content';
-//import QueryPlaceholder from './query-placeholder';
 import PatternSelectionModal from './pattern-selection-modal';
 
 const QueryEdit = ( props ) => {
-	const { clientId, attributes } = props;
+	const { clientId, attributes, isSelected } = props;
 	const [ isPatternSelectionModalOpen, setIsPatternSelectionModalOpen ] =
 		useState( false );
-	const hasInnerBlocks = useSelect(
-		( select ) =>
-			!! select( blockEditorStore ).getBlocks( clientId ).length,
-		[ clientId ]
-	);
-	const Component = hasInnerBlocks ? QueryContent : QueryContent; //QueryPlaceholder;
 
 	return (
 		<>
-			<Component
+			<QueryContent
 				{ ...props }
 				openPatternSelectionModal={ () =>
 					setIsPatternSelectionModalOpen( true )
