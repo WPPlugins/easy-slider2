@@ -2,8 +2,8 @@
 Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              slider, carousel, image, query, custom
-Tested up to:      6.8
-Stable tag:        1.0.0
+Tested up to:      6.9
+Stable tag:        1.0.1
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,10 @@ Easy Slider was developed for Wordpress Block-Themes like twenty-twenty-five. If
 3. Add masks to top and/or bottom.
 
 == Changelog ==
+
+= 1.0.1 =
+* Added aria-labels to pause/play an next/prev buttons
+* Fix: console error when dots disabled
 
 = 1.0.0 =
 * Fix: backend - prevent editor dirty state on slide transition.

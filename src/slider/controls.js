@@ -88,7 +88,7 @@ export function Controls({ attributes, onHandleTransition, isSelected, hasSelect
 			) }
 			{isShowNextPrevBtns && (
 				<NextPrevBtns
-					onClick={ handleClickNextPrevButton }
+					onClick={handleClickNextPrevButton}
 				/>
 			) }
 			{ isAutoplay && isShowPauseBtn && (

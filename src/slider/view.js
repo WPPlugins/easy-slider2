@@ -414,9 +414,7 @@ class Carousel {
 			this.#lock = false;
 		}
 
-		if ( this.#dots ) {
-			this.#setActiveDot();
-		}
+		this.#setActiveDot();
 		if ( this.#timer?.isPlaying ) {
 			this.#timer.restart();
 		}
@@ -460,6 +458,9 @@ class Carousel {
 	 * Change the Active Dot to this.#visibleId
 	 */
 	#setActiveDot() {
+		if (!this.#dots) {
+			return;
+		}
 		this.#dots.forEach( ( dot ) => {
 			if ( dot.classList.contains( 'active' ) ) {
 				dot.classList.remove( 'active' );

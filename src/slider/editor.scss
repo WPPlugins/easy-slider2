@@ -8,28 +8,3 @@
 .wp-block-la-slider .carousel {
 	cursor: auto;
 }
-
-/**
- * Editor-specific fixes for SVG click interactions
- * These maintain your absolute positioning while fixing click handling
- */
-  /* Prevent editor selection overlays from blocking clicks */
-
-.wp-block-la-slider {
-  .la-arrow,
-  .la-button {
-    z-index: 999 !important;
-    pointer-events: all !important;
-    path, rect, circle, g {
-      pointer-events: all !important;
-    }
-  }
-
-  &.is-selected,
-  &.has-child-selected {
-    &::before, &::after {
-      pointer-events: none !important;
-    }
-  }
-
-}
