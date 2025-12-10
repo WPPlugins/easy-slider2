@@ -82,8 +82,10 @@ if (!function_exists('laes_render_block_query_slides')) {
 
             // insert Image
             if ($attributes['useFeaturedImgAsBackground']) {
-                $image_source = get_the_post_thumbnail_url( $post_id );
-                $query_slide = str_replace("background-image:url(&#039;#&#039;);", "background-image:url(&#039;".$image_source."&#039;);", $original_block_content);
+                $image_source = esc_url(get_the_post_thumbnail_url( $post_id ));
+                $pattern = '/background-image\s*:\s*url\s*\([^)]*\)/i';
+                $replacement = "background-image:url('$image_source')";
+                $query_slide = preg_replace( $pattern, $replacement, $original_block_content );
             } else {
                 $query_slide = $original_block_content;
             }
