@@ -1,9 +1,11 @@
 /**
  * WordPress dependencies
  */
-import { useMemo } from '@wordpress/element';
-import { useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
+import { useMemo, useEffect, useState } from '@wordpress/element';
+import { useSelect } from '@wordpress/data';
+import { store as coreStore } from '@wordpress/core-data';
+import apiFetch from '@wordpress/api-fetch';
 import {
 	BlockContextProvider,
 	__experimentalUseBlockPreview as useBlockPreview,
@@ -12,7 +14,6 @@ import {
 	store as blockEditorStore,
 } from '@wordpress/block-editor';
 import { Spinner } from '@wordpress/components';
-import { store as coreStore } from '@wordpress/core-data';
 import noImg from '../../../public/img/no-image-found.webp';
 
 function SlideTemplateInnerBlocks( props ) {
@@ -22,11 +23,13 @@ function SlideTemplateInnerBlocks( props ) {
 		postIndex,
 		isSelected,
 		hasSelected,
-		backgroundImage,
 		context,
+		backgroundImage,
+		backgroundId,
 		useFeaturedImgAsBackground,
 	} = props;
 	const { visibleId, nextId, prevId, slidesList } = context;
+	const [ objectPosition, setObjectPosition ] = useState( null );
 
 	const slideIndex =
 		slidesList?.findIndex( ( number ) => number === index ) + postIndex;
@@ -47,10 +50,23 @@ function SlideTemplateInnerBlocks( props ) {
 		}
 	}
 
+	// Support Easy Architect: read background image ID and its object-position meta
+	useEffect( () => {
+        if ( ! backgroundId ) {
+            setObjectPosition( null );
+            return;
+        }
+        apiFetch( {
+            path: `/wp/v2/media/${ backgroundId }?_fields=meta.eaar_object_position`,
+        } ).then( ( data ) => {
+            setObjectPosition( data?.meta?.eaar_object_position || null );
+        } );
+    }, [ backgroundId ] );
+
 	const blockProps = useBlockProps( {
 		className: classNames,
 		style: useFeaturedImgAsBackground
-			? { backgroundImage: "url('" + backgroundImage + "')" }
+			? { backgroundImage: "url('" + backgroundImage + "')", backgroundPosition: objectPosition }
 			: {},
 	} );
 	const innerBlocksProps = useInnerBlocksProps( blockProps );
@@ -216,6 +232,7 @@ export default function SlideTemplateEdit( {
 				featuredImage: post._embedded[ 'wp:featuredmedia' ]
 					? post._embedded[ 'wp:featuredmedia' ][ 0 ].source_url
 					: noImg,
+				featuredId: post.featured_media,
 			} ) ),
 		[ posts ]
 	);
@@ -256,8 +273,9 @@ export default function SlideTemplateEdit( {
 							context={ context }
 							postIndex={ i }
 							isSelected={ isSelected }
-							hasSelected={ hasSelected }
-							backgroundImage={ blockContext.featuredImage }
+							hasSelected={hasSelected}
+							backgroundImage={blockContext.featuredImage}
+							backgroundId={blockContext.featuredId}
 							useFeaturedImgAsBackground={
 								attributes.useFeaturedImgAsBackground
 							}
@@ -279,7 +297,8 @@ export default function SlideTemplateEdit( {
 							postIndex={ i }
 							isSelected={ isSelected }
 							hasSelected={ hasSelected }
-							backgroundImage={ blockContext.featuredImage }
+							backgroundImage={blockContext.featuredImage}
+							backgroundId={blockContext.featuredId}
 							useFeaturedImgAsBackground={
 								attributes.useFeaturedImgAsBackground
 							}

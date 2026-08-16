@@ -80,27 +80,44 @@ if (!function_exists('laes_render_block_query_slides')) {
     
             $query_slide = '';
 
-            // insert Image
-            if ($attributes['useFeaturedImgAsBackground']) {
-                $image_source = esc_url(get_the_post_thumbnail_url( $post_id ));
-                $pattern = '/background-image\s*:\s*url\s*\([^)]*\)/i';
-                $replacement = "background-image:url('$image_source')";
-                $query_slide = preg_replace( $pattern, $replacement, $original_block_content );
-            } else {
-                $query_slide = $original_block_content;
-            }
+            $processor = new WP_HTML_Tag_Processor( $original_block_content );
 
-            $tags = new WP_HTML_Tag_Processor( $query_slide );
-            if ( $tags->next_tag() ) {
-                $tags->add_class('wp-block-la-slide');
+            if ( $processor->next_tag() ) {
+                // If using featured image as background, set image URL and object-position
+                if ( $attributes['useFeaturedImgAsBackground'] ) {
+                    $thumbnail_id = get_post_thumbnail_id( $post_id );
+                    $attachment_object_position = $thumbnail_id
+                        ? get_post_meta( $thumbnail_id, 'eaar_object_position', true )
+                        : '';
 
-                // add slide permalink
-                if ($attributes['makeSlideLink']) {
-                    $permalink = get_permalink( $post_id );
-                    $tags->set_attribute( 'data-slide-link', $permalink );
+                    $image_source = get_the_post_thumbnail_url( $post_id );
+                    $style = $processor->get_attribute( 'style' ) ?? '';
+
+                    // Always strip existing background-image
+                    $style = preg_replace( '/background-image\s*:[^;]+;?/i', '', $style );
+                    $style .= "background-image:url('" . esc_attr( $image_source ) . "');";
+
+                    if ( $attachment_object_position ) {
+                        // Support for Easy Architect object_position
+                        // Only strip background-position if we have custom object-position to replace it
+                        $style = preg_replace( '/background-position\s*:[^;]+;?/i', '', $style );
+                        $style .= 'background-position:' . esc_attr( $attachment_object_position ) . ';';
+                    }
+
+                    $processor->set_attribute( 'style', trim( $style ) );
                 }
-                $query_slide = $tags->get_updated_html();
+
+                // Always ensure slide class
+                $processor->add_class( 'wp-block-la-slide' );
+
+                // Add slide permalink if enabled
+                if ( $attributes['makeSlideLink'] ) {
+                    $permalink = get_permalink( $post_id );
+                    $processor->set_attribute( 'data-slide-link', $permalink );
+                }
             }
+
+            $query_slide = $processor->get_updated_html();
 
             // insert inner Blocks
             $block_content .= str_replace("||-->giveittome<--||", $inner_block_content, $query_slide);

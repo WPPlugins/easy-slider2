@@ -1,0 +1,1 @@
+export { usePresetBackgroundObjectPosition } from './use-preset-background-object-position';
