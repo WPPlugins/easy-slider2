@@ -78,7 +78,7 @@ export function getStylesForMasks(topMask, bottomMask) {
 }
 
 function getStyleForMask(mask, pos) {
-    const verticalAlign = (pos === 'top') ? '0%' : '100%';
+    const verticalAlign = (pos === 'top') ? '0%' : '100%'; // evtl TODO: eg 100% -> calc(100% + 2px)
     
     return {
         maskImage: `url("${getMaskSVG(mask.type, pos)}")`,
